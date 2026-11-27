@@ -1,0 +1,13 @@
+id,dest,weight,priority,deadline
+PKG-101,Cyber_City,6,9,3
+PKG-102,Badshahpur,4,8,2
+PKG-103,Sector_56,7,7,5
+PKG-104,Ambience_Mall,10,9,4
+PKG-105,Golf_Course_Rd,5,10,1
+PKG-106,MG_Road,8,6,6
+PKG-107,Rajiv_Chowk,12,7,8
+PKG-108,Udyog_Vihar,9,8,4
+PKG-109,Manesar_Hub,15,5,12
+PKG-110,Cyber_City,5,6,6
+PKG-111,Badshahpur,3,4,18
+PKG-112,Golf_Course_Rd,6,8,5

@@ -1,0 +1,17 @@
+from,to,km
+Central_Depot,Badshahpur,4.2
+Central_Depot,Rajiv_Chowk,6.5
+Central_Depot,Sector_56,7.8
+Badshahpur,Golf_Course_Rd,5.4
+Badshahpur,Rajiv_Chowk,4.0
+Badshahpur,Manesar_Hub,11.5
+Rajiv_Chowk,MG_Road,5.8
+Rajiv_Chowk,Cyber_City,8.2
+Rajiv_Chowk,Manesar_Hub,12.0
+Golf_Course_Rd,Sector_56,3.5
+Golf_Course_Rd,Cyber_City,6.0
+Sector_56,MG_Road,6.2
+MG_Road,Cyber_City,3.8
+Cyber_City,Ambience_Mall,2.5
+Cyber_City,Udyog_Vihar,3.2
+Udyog_Vihar,Ambience_Mall,2.8
