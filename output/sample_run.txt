@@ -1,0 +1,53 @@
+=== INTELLIGENT MINI-COURIER DISPATCH LOG ===
+Student: Shreshth Kumar Chaudhary | Faculty: Ms. Ruchika Bhakhar
+Course: Design & Analysis of Algorithms (ETCCDA302)
+
+Loaded Parcels: 8 | Total Weight: 45/45 kg | Total Priority: 60
+Greedy Benchmark Value: 60 | DP Optimality Advantage: +0
+
+=== PHASE 2a: SORTED INBOUND PARCELS ===
+PKG-105  dest=Golf_Course_Rd   w= 5kg  prio=10  due=1h
+PKG-102  dest=Badshahpur       w= 4kg  prio= 8  due=2h
+PKG-101  dest=Cyber_City       w= 6kg  prio= 9  due=3h
+PKG-104  dest=Ambience_Mall    w=10kg  prio= 9  due=4h
+PKG-108  dest=Udyog_Vihar      w= 9kg  prio= 8  due=4h
+PKG-112  dest=Golf_Course_Rd   w= 6kg  prio= 8  due=5h
+PKG-103  dest=Sector_56        w= 7kg  prio= 7  due=5h
+PKG-110  dest=Cyber_City       w= 5kg  prio= 6  due=6h
+PKG-106  dest=MG_Road          w= 8kg  prio= 6  due=6h
+PKG-107  dest=Rajiv_Chowk      w=12kg  prio= 7  due=8h
+PKG-109  dest=Manesar_Hub      w=15kg  prio= 5  due=12h
+PKG-111  dest=Badshahpur       w= 3kg  prio= 4  due=18h
+
+=== PHASE 2b: DYNAMIC PROGRAMMING TABLE SNIPPET ===
+Item (w, v)        |   0kg |   5kg |  10kg |  15kg |  20kg |  25kg |  30kg |  35kg |  40kg |  45kg
+--------------------------------------------------------------------------------------------------
+Base (i=0)         |     0 |     0 |     0 |     0 |     0 |     0 |     0 |     0 |     0 |     0
+PKG-105 (5k, 10p)  |     0 |    10 |    10 |    10 |    10 |    10 |    10 |    10 |    10 |    10
+PKG-102 (4k, 8p)   |     0 |    10 |    18 |    18 |    18 |    18 |    18 |    18 |    18 |    18
+PKG-101 (6k, 9p)   |     0 |    10 |    18 |    27 |    27 |    27 |    27 |    27 |    27 |    27
+PKG-104 (10k, 9p)  |     0 |    10 |    18 |    27 |    27 |    36 |    36 |    36 |    36 |    36
+PKG-108 (9k, 8p)   |     0 |    10 |    18 |    27 |    27 |    36 |    36 |    44 |    44 |    44
+PKG-112 (6k, 8p)   |     0 |    10 |    18 |    27 |    27 |    36 |    43 |    44 |    52 |    52
+PKG-103 (7k, 7p)   |     0 |    10 |    18 |    27 |    27 |    36 |    43 |    44 |    52 |    52
+PKG-110 (5k, 6p)   |     0 |    10 |    18 |    27 |    33 |    36 |    43 |    49 |    52 |    58
+PKG-106 (8k, 6p)   |     0 |    10 |    18 |    27 |    33 |    36 |    43 |    49 |    52 |    58
+PKG-107 (12k, 7p)  |     0 |    10 |    18 |    27 |    33 |    36 |    43 |    49 |    52 |    58
+PKG-109 (15k, 5p)  |     0 |    10 |    18 |    27 |    33 |    36 |    43 |    49 |    52 |    58
+PKG-111 (3k, 4p)   |     0 |    10 |    18 |    27 |    33 |    39 |    45 |    49 |    54 |    60
+
+=== VEHICLE PACKING MANIFEST ===
+PKG-105 -> Golf_Course_Rd  (5 kg, prio 10)
+PKG-102 -> Badshahpur  (4 kg, prio 8)
+PKG-101 -> Cyber_City  (6 kg, prio 9)
+PKG-108 -> Udyog_Vihar  (9 kg, prio 8)
+PKG-112 -> Golf_Course_Rd  (6 kg, prio 8)
+PKG-103 -> Sector_56  (7 kg, prio 7)
+PKG-110 -> Cyber_City  (5 kg, prio 6)
+PKG-111 -> Badshahpur  (3 kg, prio 4)
+Left for next trip: PKG-104, PKG-106, PKG-107, PKG-109
+
+=== PHASE 3: DELIVERY TOUR SYNTHESIS ===
+Stop sequence: Central_Depot -> Badshahpur -> Golf_Course_Rd -> Udyog_Vihar -> Cyber_City -> Sector_56 -> Central_Depot
+Full Road Path: Central_Depot -> Badshahpur -> Golf_Course_Rd -> Cyber_City -> Udyog_Vihar -> Cyber_City -> Golf_Course_Rd -> Sector_56 -> Central_Depot
+Total Mileage : 39.30 km
