@@ -6,8 +6,8 @@ Cover page format, Candidate Declaration, Certificate of Supervision,
 and comprehensive technical chapters covering Phases 1 - 5 (100 Marks).
 Embeds the official university emblem and all 5 execution screenshots + generated benchmark & route plots.
 
-Faculty In-Charge: Ms. Ruchika Bhakhar
-Student: Shreshth Kumar Chaudhary (Roll No: 2301010098)
+Faculty In-Charge: Ms. Ruchika Bhakhar (Assistant Professor, Department of CSE)
+Student: Shreshth Kumar Chaudhary | Roll No: 2501010080 | Section - D
 Course: Design & Analysis of Algorithms (ETCCDA302) | Semester: III
 """
 import os
@@ -31,7 +31,7 @@ def set_cell_background(cell, fill_hex):
     tcPr = cell._tc.get_or_add_tcPr()
     tcPr.append(parse_xml(f'<w:shd {nsdecls("w")} w:fill="{fill_hex}"/>'))
 
-def set_cell_margins(cell, top=100, bottom=100, left=150, right=150):
+def set_cell_margins(cell, top=80, bottom=80, left=120, right=120):
     tcPr = cell._tc.get_or_add_tcPr()
     tcMar = OxmlElement('w:tcMar')
     for m, val in [('top', top), ('bottom', bottom), ('left', left), ('right', right)]:
@@ -44,124 +44,74 @@ def set_cell_margins(cell, top=100, bottom=100, left=150, right=150):
 def generate_docx():
     doc = Document()
 
+    # Clean 0.75-inch margins
     for s in doc.sections:
-        s.top_margin = Inches(0.8)
-        s.bottom_margin = Inches(0.8)
-        s.left_margin = Inches(0.8)
-        s.right_margin = Inches(0.8)
+        s.top_margin = Inches(0.75)
+        s.bottom_margin = Inches(0.75)
+        s.left_margin = Inches(0.75)
+        s.right_margin = Inches(0.75)
 
     logo_path = os.path.abspath("assets/university_logo.png")
+
+    def add_p(text, font_size=11, bold=False, italic=False, color_rgb=(0,0,0), align=WD_ALIGN_PARAGRAPH.CENTER, space_before=0, space_after=2, line_spacing=1.15):
+        p = doc.add_paragraph()
+        p.alignment = align
+        p.paragraph_format.space_before = Pt(space_before)
+        p.paragraph_format.space_after = Pt(space_after)
+        p.paragraph_format.line_spacing = line_spacing
+        run = p.add_run(text)
+        run.font.name = "Times New Roman"
+        run.font.size = Pt(font_size)
+        run.font.bold = bold
+        run.font.italic = italic
+        run.font.color.rgb = RGBColor(*color_rgb)
+        return p
 
     # ==========================================
     # COVER PAGE (Official College Template)
     # ==========================================
-    p_header = doc.add_paragraph()
-    p_header.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p_header.add_run("Capstone Project Report\n")
-    r.font.name = "Times New Roman"
-    r.font.size = Pt(16)
-    r.font.bold = True
-    r.font.color.rgb = RGBColor(16, 44, 87)
+    add_p("Capstone Project Report", font_size=15, bold=True, color_rgb=(16, 44, 87), space_before=4, space_after=1)
+    add_p("(ETCCDA302)", font_size=12, bold=True, color_rgb=(80, 80, 80), space_after=10)
 
-    r_code = p_header.add_run("(ETCCDA302)\n\n")
-    r_code.font.name = "Times New Roman"
-    r_code.font.size = Pt(13)
-    r_code.font.bold = True
-    r_code.font.color.rgb = RGBColor(80, 80, 80)
+    add_p("INTELLIGENT MINI-COURIER LOGISTICS & DISPATCH PLANNER", font_size=16, bold=True, color_rgb=(190, 30, 45), space_after=12)
 
-    r_title = p_header.add_run("INTELLIGENT MINI-COURIER LOGISTICS & DISPATCH PLANNER\n\n")
-    r_title.font.name = "Times New Roman"
-    r_title.font.size = Pt(18)
-    r_title.font.bold = True
-    r_title.font.color.rgb = RGBColor(190, 30, 45)
+    add_p("Submitted in partial fulfilment of the requirement of the degree of", font_size=10.5, italic=True, space_after=2)
+    add_p("BACHELOR OF TECHNOLOGY (CSE Core)", font_size=12.5, bold=True, space_after=2)
+    add_p("Semester-III", font_size=11, space_after=2)
+    add_p("to", font_size=10.5, space_after=2)
+    add_p("K.R. MANGALAM UNIVERSITY", font_size=13.5, bold=True, color_rgb=(16, 44, 87), space_after=10)
 
-    r_sub = p_header.add_run("Submitted in partial fulfilment of the requirement of the degree of\n")
-    r_sub.font.name = "Times New Roman"
-    r_sub.font.size = Pt(11)
-    r_sub.font.italic = True
+    add_p("by", font_size=10.5, space_after=2)
+    add_p("Shreshth Kumar Chaudhary (2501010080)    Section - D", font_size=11.5, bold=True, space_after=10)
 
-    r_deg = p_header.add_run("BACHELOR OF TECHNOLOGY (CSE Core)\n")
-    r_deg.font.name = "Times New Roman"
-    r_deg.font.size = Pt(13)
-    r_deg.font.bold = True
-
-    r_sem = p_header.add_run("Semester-III\n")
-    r_sem.font.name = "Times New Roman"
-    r_sem.font.size = Pt(11)
-
-    r_to = p_header.add_run("to\n")
-    r_to.font.name = "Times New Roman"
-    r_to.font.size = Pt(11)
-
-    r_uni = p_header.add_run("K.R. MANGALAM UNIVERSITY\n\n")
-    r_uni.font.name = "Times New Roman"
-    r_uni.font.size = Pt(14)
-    r_uni.font.bold = True
-    r_uni.font.color.rgb = RGBColor(16, 44, 87)
-
-    r_by = p_header.add_run("by\n")
-    r_by.font.name = "Times New Roman"
-    r_by.font.size = Pt(11)
-
-    r_stu = p_header.add_run("Shreshth Kumar Chaudhary (Roll No: 2301010098)   Section-B\n\n")
-    r_stu.font.name = "Times New Roman"
-    r_stu.font.size = Pt(12)
-    r_stu.font.bold = True
-
-    r_sup = p_header.add_run("Under the supervision of\n")
-    r_sup.font.name = "Times New Roman"
-    r_sup.font.size = Pt(11)
-
-    r_men = p_header.add_run("Ms. Ruchika Bhakhar\n")
-    r_men.font.name = "Times New Roman"
-    r_men.font.size = Pt(13)
-    r_men.font.bold = True
-    r_men.font.color.rgb = RGBColor(16, 44, 87)
-
-    r_des = p_header.add_run("<Internal Mentor>\nAssistant Professor, Department of CSE\n\n")
-    r_des.font.name = "Times New Roman"
-    r_des.font.size = Pt(10)
+    add_p("Under the supervision of", font_size=10.5, space_after=2)
+    add_p("Ms. Ruchika Bhakhar", font_size=12.5, bold=True, color_rgb=(16, 44, 87), space_after=1)
+    add_p("Assistant Professor\nDepartment of Computer Science & Engineering", font_size=10.5, space_after=10)
 
     # University Logo
     if os.path.exists(logo_path):
         p_logo = doc.add_paragraph()
         p_logo.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p_logo.add_run().add_picture(logo_path, width=Inches(1.8))
+        p_logo.paragraph_format.space_before = Pt(2)
+        p_logo.paragraph_format.space_after = Pt(8)
+        p_logo.add_run().add_picture(logo_path, width=Inches(1.55))
 
-    p_foot = doc.add_paragraph()
-    p_foot.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r_dept = p_foot.add_run("\nDepartment of Computer Science and Engineering\n")
-    r_dept.font.name = "Times New Roman"
-    r_dept.font.size = Pt(11)
-    r_dept.font.bold = True
-
-    r_sch = p_foot.add_run("School of Engineering and Technology\n")
-    r_sch.font.name = "Times New Roman"
-    r_sch.font.size = Pt(11)
-
-    r_loc = p_foot.add_run("K.R. Mangalam University, Gurugram- 122001, India\n")
-    r_loc.font.name = "Times New Roman"
-    r_loc.font.size = Pt(11)
-
-    r_date = p_foot.add_run("December 2026")
-    r_date.font.name = "Times New Roman"
-    r_date.font.size = Pt(11)
+    add_p("Department of Computer Science and Engineering", font_size=11, bold=True, space_after=2)
+    add_p("School of Engineering and Technology", font_size=10.5, space_after=2)
+    add_p("K.R. Mangalam University, Gurugram- 122001, India", font_size=10.5, space_after=2)
+    add_p("December 2026", font_size=10.5, bold=True, space_after=0)
 
     doc.add_page_break()
 
     # ==========================================
     # DECLARATION & CERTIFICATE
     # ==========================================
-    p_dec_title = doc.add_paragraph()
-    p_dec_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p_dec_title.add_run("CANDIDATE'S DECLARATION\n")
-    r.font.name = "Times New Roman"
-    r.font.size = Pt(14)
-    r.font.bold = True
+    add_p("CANDIDATE'S DECLARATION", font_size=14, bold=True, color_rgb=(16, 44, 87), space_before=6, space_after=10)
 
     p_dec = doc.add_paragraph()
     p_dec.paragraph_format.line_spacing = 1.2
-    p_dec.add_run(
+    p_dec.paragraph_format.space_after = Pt(14)
+    r = p_dec.add_run(
         "I hereby declare that the work presented in this Capstone Project Report entitled "
         "\"INTELLIGENT MINI-COURIER LOGISTICS & DISPATCH PLANNER\" submitted in partial fulfillment "
         "of the requirements for the award of the degree of Bachelor of Technology in Computer Science & Engineering "
@@ -169,36 +119,59 @@ def generate_docx():
         "of Ms. Ruchika Bhakhar, Assistant Professor, Department of CSE.\n\n"
         "The matter embodied in this report has not been submitted by me elsewhere for the award of any other degree or diploma."
     )
+    r.font.name = "Times New Roman"
+    r.font.size = Pt(10.5)
 
     p_sig1 = doc.add_paragraph()
-    p_sig1.paragraph_format.space_before = Pt(20)
-    p_sig1.add_run("Date: 30-11-2026\nPlace: Gurugram, Haryana\n\n\n\n_______________________________\nShreshth Kumar Chaudhary\nRoll No: 2301010098\nB.Tech CSE, 3rd Semester")
+    p_sig1.paragraph_format.space_before = Pt(16)
+    p_sig1.paragraph_format.space_after = Pt(16)
+    r_sig1 = p_sig1.add_run(
+        "Date: 30-11-2026\nPlace: Gurugram, Haryana\n\n\n"
+        "_______________________________\n"
+        "Shreshth Kumar Chaudhary\n"
+        "Roll No: 2501010080\n"
+        "B.Tech CSE, Semester-III (Section - D)"
+    )
+    r_sig1.font.name = "Times New Roman"
+    r_sig1.font.size = Pt(10)
 
-    doc.add_paragraph("\n" + "="*70 + "\n")
+    # Clean divider
+    p_div = doc.add_paragraph()
+    p_div.paragraph_format.space_after = Pt(12)
+    r_div = p_div.add_run("―" * 48)
+    r_div.font.color.rgb = RGBColor(180, 190, 205)
 
-    p_cert_title = doc.add_paragraph()
-    p_cert_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p_cert_title.add_run("CERTIFICATE OF SUPERVISION\n")
-    r.font.name = "Times New Roman"
-    r.font.size = Pt(14)
-    r.font.bold = True
+    add_p("CERTIFICATE OF SUPERVISION", font_size=14, bold=True, color_rgb=(16, 44, 87), space_before=4, space_after=10)
 
     p_cert = doc.add_paragraph()
     p_cert.paragraph_format.line_spacing = 1.2
-    p_cert.add_run(
+    p_cert.paragraph_format.space_after = Pt(14)
+    r_c = p_cert.add_run(
         "This is to certify that the Capstone Project Report entitled \"INTELLIGENT MINI-COURIER LOGISTICS & DISPATCH PLANNER\" "
-        "is a bonafide work carried out by Shreshth Kumar Chaudhary (Roll No: 2301010098) under my guidance and supervision in "
+        "is a bonafide work carried out by Shreshth Kumar Chaudhary (Roll No: 2501010080, Section - D) under my guidance and supervision in "
         "partial fulfillment of the requirements for Formative Capstone Assessment in Design & Analysis of Algorithms (ETCCDA302) "
         "at the Department of Computer Science & Engineering, School of Engineering & Technology, K.R. Mangalam University, Gurugram."
     )
+    r_c.font.name = "Times New Roman"
+    r_c.font.size = Pt(10.5)
 
     p_sig2 = doc.add_paragraph()
-    p_sig2.paragraph_format.space_before = Pt(20)
-    p_sig2.add_run("Date: 30-11-2026\n\n\n\n_______________________________\nMs. Ruchika Bhakhar\n<Internal Mentor>\nAssistant Professor, Department of CSE\nSchool of Engineering & Technology\nK.R. Mangalam University, Gurugram")
+    p_sig2.paragraph_format.space_before = Pt(16)
+    r_sig2 = p_sig2.add_run(
+        "Date: 30-11-2026\n\n\n"
+        "_______________________________\n"
+        "Ms. Ruchika Bhakhar\n"
+        "Assistant Professor\n"
+        "Department of Computer Science & Engineering\n"
+        "School of Engineering & Technology\n"
+        "K.R. Mangalam University, Gurugram"
+    )
+    r_sig2.font.name = "Times New Roman"
+    r_sig2.font.size = Pt(10)
 
     doc.add_page_break()
 
-    # Helper styling
+    # Section Heading & Body Helpers
     def add_sec_heading(title):
         p = doc.add_paragraph()
         p.paragraph_format.space_before = Pt(14)
@@ -454,12 +427,12 @@ def generate_pdf():
         pagesize=letter,
         rightMargin=45,
         leftMargin=45,
-        topMargin=40,
-        bottomMargin=40
+        topMargin=36,
+        bottomMargin=36
     )
     styles = getSampleStyleSheet()
 
-    cover_title = ParagraphStyle('CoverTitle', parent=styles['Normal'], fontName='Times-Bold', fontSize=16, leading=20, textColor=colors.HexColor('#102C57'), alignment=1)
+    cover_title = ParagraphStyle('CoverTitle', parent=styles['Normal'], fontName='Times-Bold', fontSize=15, leading=19, textColor=colors.HexColor('#102C57'), alignment=1)
     cover_code = ParagraphStyle('CoverCode', parent=styles['Normal'], fontName='Times-Bold', fontSize=12, leading=15, textColor=colors.HexColor('#555555'), alignment=1)
     cover_proj = ParagraphStyle('CoverProj', parent=styles['Normal'], fontName='Times-Bold', fontSize=16, leading=20, textColor=colors.HexColor('#BE1E2D'), alignment=1)
     cover_sub = ParagraphStyle('CoverSub', parent=styles['Normal'], fontName='Times-Italic', fontSize=10, leading=13, alignment=1)
@@ -478,9 +451,9 @@ def generate_pdf():
     # ==========================================
     story.append(Paragraph("Capstone Project Report", cover_title))
     story.append(Paragraph("(ETCCDA302)", cover_code))
-    story.append(Spacer(1, 10))
+    story.append(Spacer(1, 8))
     story.append(Paragraph("INTELLIGENT MINI-COURIER LOGISTICS & DISPATCH PLANNER", cover_proj))
-    story.append(Spacer(1, 10))
+    story.append(Spacer(1, 8))
     story.append(Paragraph("Submitted in partial fulfilment of the requirement of the degree of", cover_sub))
     story.append(Paragraph("BACHELOR OF TECHNOLOGY (CSE Core)", cover_bold))
     story.append(Paragraph("Semester-III", cover_text))
@@ -488,21 +461,21 @@ def generate_pdf():
     story.append(Paragraph("K.R. MANGALAM UNIVERSITY", cover_bold))
     story.append(Spacer(1, 8))
     story.append(Paragraph("by", cover_text))
-    story.append(Paragraph("<b>Shreshth Kumar Chaudhary</b> (Roll No: 2301010098)   Section-B", cover_bold))
+    story.append(Paragraph("<b>Shreshth Kumar Chaudhary (2501010080)</b>&nbsp;&nbsp;&nbsp;&nbsp;<b>Section - D</b>", cover_bold))
     story.append(Spacer(1, 8))
     story.append(Paragraph("Under the supervision of", cover_text))
     story.append(Paragraph("<b>Ms. Ruchika Bhakhar</b>", cover_bold))
-    story.append(Paragraph("&lt;Internal Mentor&gt;<br/>Assistant Professor, Department of CSE", cover_text))
-    story.append(Spacer(1, 10))
+    story.append(Paragraph("Assistant Professor<br/>Department of Computer Science & Engineering", cover_text))
+    story.append(Spacer(1, 8))
 
     if os.path.exists(logo_path):
-        story.append(Image(logo_path, width=1.6 * inch, height=1.6 * inch))
+        story.append(Image(logo_path, width=1.5 * inch, height=1.5 * inch))
 
-    story.append(Spacer(1, 10))
+    story.append(Spacer(1, 8))
     story.append(Paragraph("<b>Department of Computer Science and Engineering</b>", cover_text))
     story.append(Paragraph("School of Engineering and Technology", cover_text))
     story.append(Paragraph("K.R. Mangalam University, Gurugram- 122001, India", cover_text))
-    story.append(Paragraph("December 2026", cover_text))
+    story.append(Paragraph("<b>December 2026</b>", cover_text))
     story.append(PageBreak())
 
     # ==========================================
@@ -520,7 +493,7 @@ def generate_pdf():
         body_style
     ))
     story.append(Spacer(1, 10))
-    story.append(Paragraph("<b>Date:</b> 30-11-2026<br/><b>Place:</b> Gurugram, Haryana<br/><br/><b>Shreshth Kumar Chaudhary</b><br/>Roll No: 2301010098 (B.Tech CSE - 3rd Sem)", body_style))
+    story.append(Paragraph("<b>Date:</b> 30-11-2026<br/><b>Place:</b> Gurugram, Haryana<br/><br/><b>Shreshth Kumar Chaudhary</b><br/>Roll No: 2501010080<br/>B.Tech CSE, Semester-III (Section - D)", body_style))
     story.append(Spacer(1, 14))
     story.append(HRFlowable(width="100%", thickness=1, color=colors.HexColor('#CBD5E1'), spaceBefore=5, spaceAfter=10))
 
@@ -528,13 +501,13 @@ def generate_pdf():
     story.append(Spacer(1, 6))
     story.append(Paragraph(
         "This is to certify that the Capstone Project Report entitled \"INTELLIGENT MINI-COURIER LOGISTICS & DISPATCH PLANNER\" "
-        "is a bonafide work carried out by Shreshth Kumar Chaudhary (Roll No: 2301010098) under my guidance and supervision in "
+        "is a bonafide work carried out by Shreshth Kumar Chaudhary (Roll No: 2501010080, Section - D) under my guidance and supervision in "
         "partial fulfillment of the requirements for Formative Capstone Assessment in Design & Analysis of Algorithms (ETCCDA302) "
         "at the Department of Computer Science & Engineering, School of Engineering & Technology, K.R. Mangalam University, Gurugram.",
         body_style
     ))
     story.append(Spacer(1, 10))
-    story.append(Paragraph("<b>Date:</b> 30-11-2026<br/><br/><b>Ms. Ruchika Bhakhar</b><br/>&lt;Internal Mentor&gt;<br/>Assistant Professor, Department of CSE<br/>School of Engineering & Technology, K.R. Mangalam University", body_style))
+    story.append(Paragraph("<b>Date:</b> 30-11-2026<br/><br/><b>Ms. Ruchika Bhakhar</b><br/>Assistant Professor<br/>Department of Computer Science & Engineering<br/>School of Engineering & Technology<br/>K.R. Mangalam University, Gurugram", body_style))
     story.append(PageBreak())
 
     # ==========================================

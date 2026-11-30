@@ -8,8 +8,8 @@
 <p align="center">
   <b>Department of Computer Science & Engineering</b><br/>
   School of Engineering & Technology | <b>K.R. Mangalam University, Gurugram</b><br/>
-  <b>Supervisor / Internal Mentor:</b> Ms. Ruchika Bhakhar (Assistant Professor)<br/>
-  <b>Student:</b> Shreshth Kumar Chaudhary | <b>Roll No:</b> 2301010098 | <b>Semester:</b> III (B.Tech CSE Core)
+  <b>Supervisor:</b> Ms. Ruchika Bhakhar (Assistant Professor)<br/>
+  <b>Student:</b> Shreshth Kumar Chaudhary | <b>Roll No:</b> 2501010080 | <b>Semester:</b> III (B.Tech CSE Core)
 </p>
 
 ---
