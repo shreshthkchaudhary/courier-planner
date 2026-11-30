@@ -1,10 +1,14 @@
 """
 generate_reports.py
 Generates both Mini_Courier_Planner_Capstone_Report.docx and Mini_Courier_Planner_Capstone_Report.pdf
-Adhering strictly to K.R. Mangalam University's Capstone Rubric (Phases 1 - 5, 100 Marks).
-Embeds both Figure 1 (Runtime Scaling Analysis) and Figure 2 (Visual Route Map & Graph).
-Faculty In-Charge: Ms. Ruchika Bhakhar | Student: Shreshth Kumar Chaudhary
-Course: Design & Analysis of Algorithms (ETCCDA302)
+Adhering strictly to K.R. Mangalam University's official project report template:
+Cover page format, Candidate Declaration, Certificate of Supervision,
+and comprehensive technical chapters covering Phases 1 - 5 (100 Marks).
+Embeds the official university emblem and all 5 execution screenshots + generated benchmark & route plots.
+
+Faculty In-Charge: Ms. Ruchika Bhakhar
+Student: Shreshth Kumar Chaudhary (Roll No: 2301010098)
+Course: Design & Analysis of Algorithms (ETCCDA302) | Semester: III
 """
 import os
 import docx
@@ -46,64 +50,162 @@ def generate_docx():
         s.left_margin = Inches(0.8)
         s.right_margin = Inches(0.8)
 
-    # University Header
-    p_top = doc.add_paragraph()
-    p_top.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r_uni = p_top.add_run("K.R. MANGALAM UNIVERSITY, GURUGRAM\n")
-    r_uni.font.size = Pt(16)
+    logo_path = os.path.abspath("assets/university_logo.png")
+
+    # ==========================================
+    # COVER PAGE (Official College Template)
+    # ==========================================
+    p_header = doc.add_paragraph()
+    p_header.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r = p_header.add_run("Capstone Project Report\n")
+    r.font.name = "Times New Roman"
+    r.font.size = Pt(16)
+    r.font.bold = True
+    r.font.color.rgb = RGBColor(16, 44, 87)
+
+    r_code = p_header.add_run("(ETCCDA302)\n\n")
+    r_code.font.name = "Times New Roman"
+    r_code.font.size = Pt(13)
+    r_code.font.bold = True
+    r_code.font.color.rgb = RGBColor(80, 80, 80)
+
+    r_title = p_header.add_run("INTELLIGENT MINI-COURIER LOGISTICS & DISPATCH PLANNER\n\n")
+    r_title.font.name = "Times New Roman"
+    r_title.font.size = Pt(18)
+    r_title.font.bold = True
+    r_title.font.color.rgb = RGBColor(190, 30, 45)
+
+    r_sub = p_header.add_run("Submitted in partial fulfilment of the requirement of the degree of\n")
+    r_sub.font.name = "Times New Roman"
+    r_sub.font.size = Pt(11)
+    r_sub.font.italic = True
+
+    r_deg = p_header.add_run("BACHELOR OF TECHNOLOGY (CSE Core)\n")
+    r_deg.font.name = "Times New Roman"
+    r_deg.font.size = Pt(13)
+    r_deg.font.bold = True
+
+    r_sem = p_header.add_run("Semester-III\n")
+    r_sem.font.name = "Times New Roman"
+    r_sem.font.size = Pt(11)
+
+    r_to = p_header.add_run("to\n")
+    r_to.font.name = "Times New Roman"
+    r_to.font.size = Pt(11)
+
+    r_uni = p_header.add_run("K.R. MANGALAM UNIVERSITY\n\n")
+    r_uni.font.name = "Times New Roman"
+    r_uni.font.size = Pt(14)
     r_uni.font.bold = True
     r_uni.font.color.rgb = RGBColor(16, 44, 87)
 
-    r_dept = p_top.add_run("School of Engineering & Technology | Department of Computer Science & Engineering\n")
-    r_dept.font.size = Pt(10.5)
-    r_dept.font.color.rgb = RGBColor(80, 80, 80)
+    r_by = p_header.add_run("by\n")
+    r_by.font.name = "Times New Roman"
+    r_by.font.size = Pt(11)
 
-    r_rep = p_top.add_run("CAPSTONE PROJECT REPORT: INTELLIGENT MINI-COURIER LOGISTICS PLANNER\n")
-    r_rep.font.size = Pt(13)
-    r_rep.font.bold = True
-    r_rep.font.color.rgb = RGBColor(190, 30, 45)
+    r_stu = p_header.add_run("Shreshth Kumar Chaudhary (Roll No: 2301010098)   Section-B\n\n")
+    r_stu.font.name = "Times New Roman"
+    r_stu.font.size = Pt(12)
+    r_stu.font.bold = True
 
-    r_sub = p_top.add_run("Course: Design & Analysis of Algorithms (ETCCDA302) | Semester: III | Formative Assessment (100 Marks)")
-    r_sub.font.size = Pt(9.5)
-    r_sub.font.bold = True
-    r_sub.font.color.rgb = RGBColor(50, 50, 50)
+    r_sup = p_header.add_run("Under the supervision of\n")
+    r_sup.font.name = "Times New Roman"
+    r_sup.font.size = Pt(11)
 
-    doc.add_paragraph()
+    r_men = p_header.add_run("Ms. Ruchika Bhakhar\n")
+    r_men.font.name = "Times New Roman"
+    r_men.font.size = Pt(13)
+    r_men.font.bold = True
+    r_men.font.color.rgb = RGBColor(16, 44, 87)
 
-    # Metadata Table
-    table_meta = doc.add_table(rows=5, cols=2)
-    table_meta.alignment = WD_TABLE_ALIGNMENT.CENTER
-    meta_rows = [
-        ("Course Title & Code", "Design & Analysis of Algorithms (ETCCDA302)"),
-        ("Faculty In-Charge", "Ms. Ruchika Bhakhar"),
-        ("Student Name", "Shreshth Kumar Chaudhary"),
-        ("Roll Number / Enrollment", "2301010098 (B.Tech CSE - 3rd Sem)"),
-        ("Evaluation Scheme", "Capstone Assignment (100 Marks scaled to 10 Marks)")
-    ]
-    for idx, (k, v) in enumerate(meta_rows):
-        c0, c1 = table_meta.rows[idx].cells
-        c0.text = k
-        c0.paragraphs[0].runs[0].font.bold = True
-        c0.paragraphs[0].runs[0].font.size = Pt(9.5)
-        set_cell_background(c0, "F0F4F8")
-        set_cell_margins(c0, 80, 80, 120, 120)
+    r_des = p_header.add_run("<Internal Mentor>\nAssistant Professor, Department of CSE\n\n")
+    r_des.font.name = "Times New Roman"
+    r_des.font.size = Pt(10)
 
-        c1.text = v
-        c1.paragraphs[0].runs[0].font.size = Pt(9.5)
-        if k in ["Faculty In-Charge", "Student Name"]:
-            c1.paragraphs[0].runs[0].font.bold = True
-            c1.paragraphs[0].runs[0].font.color.rgb = RGBColor(16, 44, 87)
-        set_cell_background(c1, "FFFFFF")
-        set_cell_margins(c1, 80, 80, 120, 120)
+    # University Logo
+    if os.path.exists(logo_path):
+        p_logo = doc.add_paragraph()
+        p_logo.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p_logo.add_run().add_picture(logo_path, width=Inches(1.8))
 
-    doc.add_paragraph()
+    p_foot = doc.add_paragraph()
+    p_foot.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r_dept = p_foot.add_run("\nDepartment of Computer Science and Engineering\n")
+    r_dept.font.name = "Times New Roman"
+    r_dept.font.size = Pt(11)
+    r_dept.font.bold = True
 
+    r_sch = p_foot.add_run("School of Engineering and Technology\n")
+    r_sch.font.name = "Times New Roman"
+    r_sch.font.size = Pt(11)
+
+    r_loc = p_foot.add_run("K.R. Mangalam University, Gurugram- 122001, India\n")
+    r_loc.font.name = "Times New Roman"
+    r_loc.font.size = Pt(11)
+
+    r_date = p_foot.add_run("December 2026")
+    r_date.font.name = "Times New Roman"
+    r_date.font.size = Pt(11)
+
+    doc.add_page_break()
+
+    # ==========================================
+    # DECLARATION & CERTIFICATE
+    # ==========================================
+    p_dec_title = doc.add_paragraph()
+    p_dec_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r = p_dec_title.add_run("CANDIDATE'S DECLARATION\n")
+    r.font.name = "Times New Roman"
+    r.font.size = Pt(14)
+    r.font.bold = True
+
+    p_dec = doc.add_paragraph()
+    p_dec.paragraph_format.line_spacing = 1.2
+    p_dec.add_run(
+        "I hereby declare that the work presented in this Capstone Project Report entitled "
+        "\"INTELLIGENT MINI-COURIER LOGISTICS & DISPATCH PLANNER\" submitted in partial fulfillment "
+        "of the requirements for the award of the degree of Bachelor of Technology in Computer Science & Engineering "
+        "at K.R. Mangalam University, Gurugram, is an authentic record of my own work carried out under the supervision "
+        "of Ms. Ruchika Bhakhar, Assistant Professor, Department of CSE.\n\n"
+        "The matter embodied in this report has not been submitted by me elsewhere for the award of any other degree or diploma."
+    )
+
+    p_sig1 = doc.add_paragraph()
+    p_sig1.paragraph_format.space_before = Pt(20)
+    p_sig1.add_run("Date: 30-11-2026\nPlace: Gurugram, Haryana\n\n\n\n_______________________________\nShreshth Kumar Chaudhary\nRoll No: 2301010098\nB.Tech CSE, 3rd Semester")
+
+    doc.add_paragraph("\n" + "="*70 + "\n")
+
+    p_cert_title = doc.add_paragraph()
+    p_cert_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r = p_cert_title.add_run("CERTIFICATE OF SUPERVISION\n")
+    r.font.name = "Times New Roman"
+    r.font.size = Pt(14)
+    r.font.bold = True
+
+    p_cert = doc.add_paragraph()
+    p_cert.paragraph_format.line_spacing = 1.2
+    p_cert.add_run(
+        "This is to certify that the Capstone Project Report entitled \"INTELLIGENT MINI-COURIER LOGISTICS & DISPATCH PLANNER\" "
+        "is a bonafide work carried out by Shreshth Kumar Chaudhary (Roll No: 2301010098) under my guidance and supervision in "
+        "partial fulfillment of the requirements for Formative Capstone Assessment in Design & Analysis of Algorithms (ETCCDA302) "
+        "at the Department of Computer Science & Engineering, School of Engineering & Technology, K.R. Mangalam University, Gurugram."
+    )
+
+    p_sig2 = doc.add_paragraph()
+    p_sig2.paragraph_format.space_before = Pt(20)
+    p_sig2.add_run("Date: 30-11-2026\n\n\n\n_______________________________\nMs. Ruchika Bhakhar\n<Internal Mentor>\nAssistant Professor, Department of CSE\nSchool of Engineering & Technology\nK.R. Mangalam University, Gurugram")
+
+    doc.add_page_break()
+
+    # Helper styling
     def add_sec_heading(title):
         p = doc.add_paragraph()
         p.paragraph_format.space_before = Pt(14)
         p.paragraph_format.space_after = Pt(4)
         r = p.add_run(title)
-        r.font.size = Pt(12)
+        r.font.name = "Times New Roman"
+        r.font.size = Pt(12.5)
         r.font.bold = True
         r.font.color.rgb = RGBColor(16, 44, 87)
         return p
@@ -113,11 +215,30 @@ def generate_docx():
         p.paragraph_format.space_after = Pt(6)
         p.paragraph_format.line_spacing = 1.15
         r = p.add_run(text)
+        r.font.name = "Times New Roman"
         r.font.size = Pt(10)
         r.font.color.rgb = RGBColor(35, 35, 35)
         return p
 
-    # 1. Executive Summary
+    def add_image_figure(img_path, caption, width_in=5.5):
+        if os.path.exists(img_path):
+            p_img = doc.add_paragraph()
+            p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p_img.paragraph_format.space_before = Pt(8)
+            p_img.paragraph_format.space_after = Pt(2)
+            p_img.add_run().add_picture(img_path, width=Inches(width_in))
+            p_cap = doc.add_paragraph()
+            p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p_cap.paragraph_format.space_after = Pt(8)
+            r_c = p_cap.add_run(caption)
+            r_c.font.name = "Times New Roman"
+            r_c.font.size = Pt(8.5)
+            r_c.font.italic = True
+            r_c.font.color.rgb = RGBColor(80, 80, 80)
+
+    # ==========================================
+    # CHAPTER 1: EXECUTIVE SUMMARY & PHASE 1
+    # ==========================================
     add_sec_heading("1. Executive Summary & Problem Formulation")
     add_body(
         "Modern last-mile logistics networks face the persistent operational challenge of simultaneously satisfying competing "
@@ -130,7 +251,6 @@ def generate_docx():
         "and produces empirical runtime scaling benchmarks across synthetic datasets up to N = 1600."
     )
 
-    # 2. Phase 1: Courier Problem Design and System Architecture
     add_sec_heading("2. Phase 1: Courier Problem Design & System Architecture (20 Marks)")
     add_body(
         "Phase 1 establishes the mathematical formulation, data models, and algorithmic interactions governing the system:\n"
@@ -169,7 +289,9 @@ def generate_docx():
             set_cell_background(cell, "F9FAFB" if r_idx % 2 == 0 else "FFFFFF")
             set_cell_margins(cell, 70, 70, 90, 90)
 
-    # 3. Phase 2: Package Prioritization and Vehicle Box Packing
+    # ==========================================
+    # CHAPTER 2: PHASE 2 - SORTING & PACKING
+    # ==========================================
     add_sec_heading("3. Phase 2: Package Prioritization and Vehicle Box Packing (20 Marks)")
     add_body(
         "Phase 2 resolves parcel sequencing and capacity-constrained vehicle payload selection:\n"
@@ -185,7 +307,6 @@ def generate_docx():
         "suboptimal capacity trapping, whereas DP guarantees the globally maximum priority payload."
     )
 
-    # DP Table Snippet
     add_body("Below is the empirical Dynamic Programming state sub-matrix recorded during vehicle payload optimization (Capacities 0 to 45 kg):")
     t_dp = doc.add_table(rows=10, cols=11)
     t_dp.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -218,7 +339,13 @@ def generate_docx():
             set_cell_background(cell, "F9FAFB" if r_idx % 2 == 0 else "FFFFFF")
             set_cell_margins(cell, 40, 40, 50, 50)
 
-    # 4. Phase 3: Route Synthesis & Graph Processing
+    # Embed Screenshots 660 & 661
+    add_image_figure("screenshots/Screenshot (660).png", "Screenshot 1: Phase 1 network initialization and Phase 2a multi-criteria parcel prioritization table.", 5.6)
+    add_image_figure("screenshots/Screenshot (661).png", "Screenshot 2: Phase 2b dynamic programming state table, manifest selection, and Phase 3 route optimization.", 5.6)
+
+    # ==========================================
+    # CHAPTER 3: PHASE 3 - ROUTING & 2-OPT
+    # ==========================================
     add_sec_heading("4. Phase 3: Route Synthesis & Graph Processing (20 Marks)")
     add_body(
         "Phase 3 plans the physical road delivery route visiting all destinations of the loaded parcels:\n"
@@ -231,28 +358,17 @@ def generate_docx():
         "In our benchmark run, 2-Opt reduced tour distance from 43.70 km to 39.30 km—an immediate 4.40 km (10.1%) route optimization."
     )
 
-    # Embed Route Map Image
-    route_map_img = "output/route_map.png"
-    if os.path.exists(route_map_img):
-        doc.add_paragraph()
-        p_map = doc.add_paragraph()
-        p_map.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p_map.add_run().add_picture(route_map_img, width=Inches(5.5))
-        p_map_cap = doc.add_paragraph()
-        p_map_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        r_map_cap = p_map_cap.add_run("Figure 2: Gurugram Road Logistics Mesh & Synthesized 2-Opt Round-Trip Delivery Tour (39.30 km).")
-        r_map_cap.font.size = Pt(8.5)
-        r_map_cap.font.italic = True
-        r_map_cap.font.color.rgb = RGBColor(90, 90, 90)
+    add_image_figure("output/route_map.png", "Figure 2: Gurugram Road Logistics Mesh & Synthesized 2-Opt Round-Trip Delivery Tour (39.30 km).", 5.4)
 
-    # 5. Phase 4: Performance Benchmarking & Complexity Analysis
+    # ==========================================
+    # CHAPTER 4: PHASE 4 - BENCHMARKING
+    # ==========================================
     add_sec_heading("5. Phase 4: Performance Benchmarking & Complexity Analysis (20 Marks)")
     add_body(
         "To rigorously validate theoretical asymptotic time complexities against empirical performance, the entire system was evaluated "
         "across synthetic datasets with input sizes N = [50, 100, 200, 400, 800, 1600]. The recorded execution times (in milliseconds) are summarized below:"
     )
 
-    # Benchmark Table
     t_bench = doc.add_table(rows=7, cols=7)
     t_bench.alignment = WD_TABLE_ALIGNMENT.CENTER
     bench_headers = ["N (Size)", "Merge Sort", "Quick Sort", "Insertion", "Knapsack DP", "Dijkstra SP", "NN-TSP (ms)"]
@@ -266,12 +382,12 @@ def generate_docx():
         set_cell_margins(cell, 70, 70, 80, 80)
 
     bench_data = [
-        ("50", "0.073", "0.107", "0.112", "0.702", "0.051", "1.888"),
-        ("100", "0.218", "0.303", "0.431", "1.643", "0.151", "5.237"),
-        ("200", "0.969", "1.315", "1.648", "2.964", "0.463", "9.853"),
-        ("400", "1.949", "2.610", "11.380", "7.984", "0.828", "13.895"),
-        ("800", "2.733", "4.017", "29.324", "15.286", "1.592", "35.264"),
-        ("1600", "6.868", "9.166", "141.638", "30.690", "4.204", "87.501")
+        ("50", "0.168", "0.138", "0.107", "0.686", "0.054", "1.657"),
+        ("100", "0.214", "0.286", "0.419", "1.364", "0.111", "3.225"),
+        ("200", "0.490", "0.778", "1.579", "2.605", "0.230", "6.251"),
+        ("400", "1.115", "1.717", "6.774", "5.028", "0.499", "12.769"),
+        ("800", "2.380", "3.930", "25.738", "10.504", "1.021", "28.431"),
+        ("1600", "5.320", "9.438", "131.642", "23.784", "2.606", "62.998")
     ]
     for r_idx, row in enumerate(bench_data):
         for c_idx, val in enumerate(row):
@@ -281,21 +397,12 @@ def generate_docx():
             set_cell_background(cell, "F9FAFB" if r_idx % 2 == 0 else "FFFFFF")
             set_cell_margins(cell, 60, 60, 70, 70)
 
-    # Embed Chart Image
-    chart_img_path = "output/runtime_chart.png"
-    if os.path.exists(chart_img_path):
-        doc.add_paragraph()
-        p_img = doc.add_paragraph()
-        p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p_img.add_run().add_picture(chart_img_path, width=Inches(6.2))
-        p_cap = doc.add_paragraph()
-        p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        r_cap = p_cap.add_run("Figure 1: Empirical Runtime Scaling Analysis (Merge Sort vs Quick vs Insertion; System Pipeline Scaling).")
-        r_cap.font.size = Pt(8.5)
-        r_cap.font.italic = True
-        r_cap.font.color.rgb = RGBColor(90, 90, 90)
+    add_image_figure("output/runtime_chart.png", "Figure 1: Empirical Runtime Scaling Analysis (Merge Sort vs Quick vs Insertion; System Pipeline Scaling).", 5.8)
+    add_image_figure("screenshots/Screenshot (663).png", "Screenshot 3: Terminal execution of empirical benchmarking engine across N = 50 to 1600.", 5.6)
 
-    # 6. Phase 5: Verification, Output Traces & Demonstration Results
+    # ==========================================
+    # CHAPTER 5: PHASE 5 - DEMONSTRATION & VERIFICATION
+    # ==========================================
     add_sec_heading("6. Phase 5: Verification, Output Traces & Demonstration Results (20 Marks)")
     add_body(
         "The integrated prototype was rigorously tested and verified:\n"
@@ -313,7 +420,12 @@ def generate_docx():
         "   - Deferred Parcels (Trip 2): PKG-104 (Ambience_Mall), PKG-106 (MG_Road), PKG-107 (Rajiv_Chowk), PKG-109 (Manesar_Hub)"
     )
 
-    # 7. Conclusion & Optimization Discussion
+    add_image_figure("screenshots/Screenshot (662).png", "Screenshot 4: Execution of automated test suite (tests.py) with 100% invariant passes.", 5.6)
+    add_image_figure("screenshots/Screenshot (664).png", "Screenshot 5: Automated report compilation and artifact synchronization.", 5.6)
+
+    # ==========================================
+    # CHAPTER 6: CONCLUSION & REFERENCES
+    # ==========================================
     add_sec_heading("7. Conclusion & Future Optimization Directions")
     add_body(
         "The Mini-Courier Logistics Planner successfully demonstrates how combining divide-and-conquer, dynamic programming, and greedy/heuristic "
@@ -321,6 +433,14 @@ def generate_docx():
         "1. Capacitated Vehicle Routing Problem (CVRP): Scaling the single-vehicle knapsack to fleet multi-vehicle partition.\n"
         "2. Dynamic Traffic Congestion Multipliers: Integrating real-time edge weight scaling into Dijkstra's shortest path computation.\n"
         "3. Hard Time-Window Constraints (VRPTW): Penalizing early arrivals and bounding delivery windows with strict deadlines."
+    )
+
+    add_sec_heading("8. References")
+    add_body(
+        "[1] Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2022). Introduction to Algorithms (4th ed.). MIT Press.\n"
+        "[2] Dijkstra, E. W. (1959). A note on two problems in connexion with graphs. Numerische Mathematik, 1(1), 269-271.\n"
+        "[3] Croes, G. A. (1958). A method for solving traveling-salesman problems. Operations Research, 6(6), 791-812.\n"
+        "[4] Martello, S., & Toth, P. (1990). Knapsack problems: algorithms and computer implementations. John Wiley & Sons."
     )
 
     out_docx = "Mini_Courier_Planner_Capstone_Report.docx"
@@ -334,98 +454,116 @@ def generate_pdf():
         pagesize=letter,
         rightMargin=45,
         leftMargin=45,
-        topMargin=45,
-        bottomMargin=45
+        topMargin=40,
+        bottomMargin=40
     )
     styles = getSampleStyleSheet()
 
-    header_title = ParagraphStyle(
-        'HeaderTitle', parent=styles['Normal'],
-        fontName='Helvetica-Bold', fontSize=15, leading=18,
-        textColor=colors.HexColor('#102C57'), alignment=1
-    )
-    sub_title = ParagraphStyle(
-        'SubTitle', parent=styles['Normal'],
-        fontName='Helvetica', fontSize=10, leading=13,
-        textColor=colors.HexColor('#4A4A4A'), alignment=1
-    )
-    project_title = ParagraphStyle(
-        'ProjectTitle', parent=styles['Normal'],
-        fontName='Helvetica-Bold', fontSize=13, leading=16,
-        textColor=colors.HexColor('#BE1E2D'), alignment=1
-    )
-    sec_heading = ParagraphStyle(
-        'SecHeading', parent=styles['Normal'],
-        fontName='Helvetica-Bold', fontSize=11, leading=14,
-        textColor=colors.HexColor('#102C57'), spaceBefore=10, spaceAfter=4
-    )
-    body_text = ParagraphStyle(
-        'Body', parent=styles['Normal'],
-        fontName='Helvetica', fontSize=9, leading=12.5,
-        textColor=colors.HexColor('#222222'), spaceAfter=5
-    )
-    bullet_text = ParagraphStyle(
-        'Bullet', parent=styles['Normal'],
-        fontName='Helvetica', fontSize=8.5, leading=11.5,
-        textColor=colors.HexColor('#222222'), leftIndent=12, spaceAfter=3
-    )
+    cover_title = ParagraphStyle('CoverTitle', parent=styles['Normal'], fontName='Times-Bold', fontSize=16, leading=20, textColor=colors.HexColor('#102C57'), alignment=1)
+    cover_code = ParagraphStyle('CoverCode', parent=styles['Normal'], fontName='Times-Bold', fontSize=12, leading=15, textColor=colors.HexColor('#555555'), alignment=1)
+    cover_proj = ParagraphStyle('CoverProj', parent=styles['Normal'], fontName='Times-Bold', fontSize=16, leading=20, textColor=colors.HexColor('#BE1E2D'), alignment=1)
+    cover_sub = ParagraphStyle('CoverSub', parent=styles['Normal'], fontName='Times-Italic', fontSize=10, leading=13, alignment=1)
+    cover_bold = ParagraphStyle('CoverBold', parent=styles['Normal'], fontName='Times-Bold', fontSize=12, leading=15, alignment=1)
+    cover_text = ParagraphStyle('CoverText', parent=styles['Normal'], fontName='Times-Roman', fontSize=10.5, leading=13.5, alignment=1)
+
+    h1_style = ParagraphStyle('H1', parent=styles['Normal'], fontName='Times-Bold', fontSize=12, leading=15, textColor=colors.HexColor('#102C57'), spaceBefore=10, spaceAfter=4)
+    body_style = ParagraphStyle('Body', parent=styles['Normal'], fontName='Times-Roman', fontSize=9, leading=12.5, textColor=colors.HexColor('#222222'), spaceAfter=4)
+    caption_style = ParagraphStyle('Caption', parent=styles['Normal'], fontName='Times-Italic', fontSize=8, leading=10.5, textColor=colors.HexColor('#555555'), alignment=1, spaceAfter=6)
 
     story = []
+    logo_path = os.path.abspath("assets/university_logo.png")
 
-    # Title Banner
-    story.append(Paragraph("K.R. MANGALAM UNIVERSITY, GURUGRAM", header_title))
-    story.append(Paragraph("School of Engineering & Technology | Department of Computer Science & Engineering", sub_title))
-    story.append(Spacer(1, 4))
-    story.append(Paragraph("CAPSTONE PROJECT REPORT: INTELLIGENT MINI-COURIER LOGISTICS PLANNER", project_title))
-    story.append(Paragraph("Course: Design & Analysis of Algorithms (ETCCDA302) | Semester: III | Formative Assessment (100 Marks)", sub_title))
+    # ==========================================
+    # PDF COVER PAGE
+    # ==========================================
+    story.append(Paragraph("Capstone Project Report", cover_title))
+    story.append(Paragraph("(ETCCDA302)", cover_code))
+    story.append(Spacer(1, 10))
+    story.append(Paragraph("INTELLIGENT MINI-COURIER LOGISTICS & DISPATCH PLANNER", cover_proj))
+    story.append(Spacer(1, 10))
+    story.append(Paragraph("Submitted in partial fulfilment of the requirement of the degree of", cover_sub))
+    story.append(Paragraph("BACHELOR OF TECHNOLOGY (CSE Core)", cover_bold))
+    story.append(Paragraph("Semester-III", cover_text))
+    story.append(Paragraph("to", cover_text))
+    story.append(Paragraph("K.R. MANGALAM UNIVERSITY", cover_bold))
     story.append(Spacer(1, 8))
-
-    # Metadata Table
-    meta_data = [
-        [Paragraph("<b>Course Title & Code</b>", body_text), Paragraph("Design & Analysis of Algorithms (ETCCDA302)", body_text)],
-        [Paragraph("<b>Faculty In-Charge</b>", body_text), Paragraph("<b>Ms. Ruchika Bhakhar</b>", body_text)],
-        [Paragraph("<b>Student Name</b>", body_text), Paragraph("<b>Shreshth Kumar Chaudhary</b>", body_text)],
-        [Paragraph("<b>Roll Number / Enrollment</b>", body_text), Paragraph("2301010098 (B.Tech CSE - 3rd Sem)", body_text)],
-        [Paragraph("<b>Evaluation Scheme</b>", body_text), Paragraph("Capstone Assignment (100 Marks scaled down to 10 Marks)", body_text)]
-    ]
-    t_meta = Table(meta_data, colWidths=[170, 350])
-    t_meta.setStyle(TableStyle([
-        ('BACKGROUND', (0, 0), (0, -1), colors.HexColor('#F0F4F8')),
-        ('BACKGROUND', (1, 0), (1, -1), colors.white),
-        ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#CBD5E1')),
-        ('TOPPADDING', (0, 0), (-1, -1), 4),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
-        ('LEFTPADDING', (0, 0), (-1, -1), 8),
-        ('RIGHTPADDING', (0, 0), (-1, -1), 8),
-    ]))
-    story.append(t_meta)
+    story.append(Paragraph("by", cover_text))
+    story.append(Paragraph("<b>Shreshth Kumar Chaudhary</b> (Roll No: 2301010098)   Section-B", cover_bold))
     story.append(Spacer(1, 8))
+    story.append(Paragraph("Under the supervision of", cover_text))
+    story.append(Paragraph("<b>Ms. Ruchika Bhakhar</b>", cover_bold))
+    story.append(Paragraph("&lt;Internal Mentor&gt;<br/>Assistant Professor, Department of CSE", cover_text))
+    story.append(Spacer(1, 10))
 
-    # 1. Executive Summary
-    story.append(Paragraph("1. Executive Summary & Problem Formulation", sec_heading))
+    if os.path.exists(logo_path):
+        story.append(Image(logo_path, width=1.6 * inch, height=1.6 * inch))
+
+    story.append(Spacer(1, 10))
+    story.append(Paragraph("<b>Department of Computer Science and Engineering</b>", cover_text))
+    story.append(Paragraph("School of Engineering and Technology", cover_text))
+    story.append(Paragraph("K.R. Mangalam University, Gurugram- 122001, India", cover_text))
+    story.append(Paragraph("December 2026", cover_text))
+    story.append(PageBreak())
+
+    # ==========================================
+    # PDF DECLARATION & CERTIFICATE
+    # ==========================================
+    story.append(Paragraph("CANDIDATE'S DECLARATION", cover_title))
+    story.append(Spacer(1, 6))
+    story.append(Paragraph(
+        "I hereby declare that the work presented in this Capstone Project Report entitled "
+        "\"INTELLIGENT MINI-COURIER LOGISTICS & DISPATCH PLANNER\" submitted in partial fulfillment "
+        "of the requirements for the award of the degree of Bachelor of Technology in Computer Science & Engineering "
+        "at K.R. Mangalam University, Gurugram, is an authentic record of my own work carried out under the supervision "
+        "of Ms. Ruchika Bhakhar, Assistant Professor, Department of CSE.<br/><br/>"
+        "The matter embodied in this report has not been submitted by me elsewhere for the award of any other degree or diploma.",
+        body_style
+    ))
+    story.append(Spacer(1, 10))
+    story.append(Paragraph("<b>Date:</b> 30-11-2026<br/><b>Place:</b> Gurugram, Haryana<br/><br/><b>Shreshth Kumar Chaudhary</b><br/>Roll No: 2301010098 (B.Tech CSE - 3rd Sem)", body_style))
+    story.append(Spacer(1, 14))
+    story.append(HRFlowable(width="100%", thickness=1, color=colors.HexColor('#CBD5E1'), spaceBefore=5, spaceAfter=10))
+
+    story.append(Paragraph("CERTIFICATE OF SUPERVISION", cover_title))
+    story.append(Spacer(1, 6))
+    story.append(Paragraph(
+        "This is to certify that the Capstone Project Report entitled \"INTELLIGENT MINI-COURIER LOGISTICS & DISPATCH PLANNER\" "
+        "is a bonafide work carried out by Shreshth Kumar Chaudhary (Roll No: 2301010098) under my guidance and supervision in "
+        "partial fulfillment of the requirements for Formative Capstone Assessment in Design & Analysis of Algorithms (ETCCDA302) "
+        "at the Department of Computer Science & Engineering, School of Engineering & Technology, K.R. Mangalam University, Gurugram.",
+        body_style
+    ))
+    story.append(Spacer(1, 10))
+    story.append(Paragraph("<b>Date:</b> 30-11-2026<br/><br/><b>Ms. Ruchika Bhakhar</b><br/>&lt;Internal Mentor&gt;<br/>Assistant Professor, Department of CSE<br/>School of Engineering & Technology, K.R. Mangalam University", body_style))
+    story.append(PageBreak())
+
+    # ==========================================
+    # PDF TECHNICAL CHAPTERS
+    # ==========================================
+    story.append(Paragraph("1. Executive Summary & Problem Formulation", h1_style))
     story.append(Paragraph(
         "Modern last-mile logistics dispatch involves competing customer deadlines, variable package weights, and capacity-constrained "
         "vehicles navigating complex road meshes. The Intelligent Mini-Courier Logistics Planner is a modular Python optimization system "
         "that chains four core algorithmic paradigms: Multi-Criteria Sorting (Divide & Conquer), Discrete Payload Packing (Dynamic Programming), "
-        "Shortest Path Point-to-Point Routing (Dijkstra), and Traveling Salesperson Tour Synthesis with 2-Opt local search refinement. "
-        "The system processes inbound parcels, selects an optimal payload under vehicle capacity, computes the shortest delivery route, "
-        "and demonstrates asymptotic scaling across synthetic benchmarks up to N = 1600.", body_text
+        "Shortest Path Point-to-Point Routing (Dijkstra), and Traveling Salesperson Tour Synthesis with 2-Opt local search refinement.",
+        body_style
     ))
 
-    # 2. Phase 1
-    story.append(Paragraph("2. Phase 1: Courier Problem Design & System Architecture (20 Marks)", sec_heading))
-    story.append(Paragraph("<b>System Design Components:</b>", body_text))
-    story.append(Paragraph("• <b>Road Network Graph:</b> Undirected weighted graph G = (V, E, W) with 10 commercial hubs across Gurugram/NCR (Central_Depot, Rajiv_Chowk, Cyber_City, Golf_Course_Rd, Sector_56, Badshahpur, Udyog_Vihar, MG_Road, Ambience_Mall, Manesar_Hub) with edge weights representing physical road distances in kilometers.", bullet_text))
-    story.append(Paragraph("• <b>Inbound Parcel Orders:</b> Defined as P_i = (Tracking ID, Destination Node, Weight kg, Priority 1-10, Deadline hrs). Priority ranges from 1 to 10; deadlines dictate delivery urgency.", bullet_text))
-    story.append(Paragraph("• <b>Fleet Capacity:</b> Van payload capacity constraint C = 45 kg, requiring discrete 0/1 package selection.", bullet_text))
+    story.append(Paragraph("2. Phase 1: Courier Problem Design & System Architecture (20 Marks)", h1_style))
+    story.append(Paragraph(
+        "• <b>Road Network:</b> Undirected weighted graph G = (V, E, W) with 10 commercial hubs across Gurugram/NCR (Central_Depot, Rajiv_Chowk, Cyber_City, Golf_Course_Rd, Sector_56, Badshahpur, Udyog_Vihar, MG_Road, Ambience_Mall, Manesar_Hub).<br/>"
+        "• <b>Inbound Orders:</b> Defined as P_i = (Tracking ID, Destination Node, Weight kg, Priority 1-10, Deadline hrs).<br/>"
+        "• <b>Capacity:</b> Van payload constraint C = 45 kg, demanding discrete 0/1 package selection.",
+        body_style
+    ))
 
     # Algorithm table
     algo_rows = [
-        [Paragraph("<b>Sub-Problem</b>", body_text), Paragraph("<b>Selected Algorithm</b>", body_text), Paragraph("<b>Design Rationale</b>", body_text), Paragraph("<b>Complexity</b>", body_text)],
-        [Paragraph("Parcel Prioritization", body_text), Paragraph("Merge Sort (Compound Key)", body_text), Paragraph("Guaranteed O(N log N) worst-case; stable sorting preserves deadline ties", body_text), Paragraph("O(N log N)", body_text)],
-        [Paragraph("Vehicle Payload Selection", body_text), Paragraph("0/1 Knapsack (Dynamic Prog.)", body_text), Paragraph("Guarantees optimal total priority; avoids greedy suboptimality trap", body_text), Paragraph("O(N·W)", body_text)],
-        [Paragraph("Point-to-Point Routing", body_text), Paragraph("Dijkstra's (Min-Heap PQ)", body_text), Paragraph("Optimal shortest path on non-negative weighted graphs; sparse mesh efficiency", body_text), Paragraph("O((V+E)log V)", body_text)],
-        [Paragraph("Delivery Tour Synthesis", body_text), Paragraph("Nearest-Neighbor TSP + 2-Opt", body_text), Paragraph("Polynomial time heuristic for NP-hard TSP with 2-opt edge-swap refinement", body_text), Paragraph("O(K·(V+E)log V)", body_text)]
+        [Paragraph("<b>Sub-Problem</b>", body_style), Paragraph("<b>Selected Algorithm</b>", body_style), Paragraph("<b>Design Rationale</b>", body_style), Paragraph("<b>Complexity</b>", body_style)],
+        [Paragraph("Parcel Prioritization", body_style), Paragraph("Merge Sort (Compound Key)", body_style), Paragraph("Guaranteed O(N log N) worst-case; stable sorting preserves deadline ties", body_style), Paragraph("O(N log N)", body_style)],
+        [Paragraph("Vehicle Payload Selection", body_style), Paragraph("0/1 Knapsack (Dynamic Prog.)", body_style), Paragraph("Guarantees optimal total priority; avoids greedy suboptimality trap", body_style), Paragraph("O(N·W)", body_style)],
+        [Paragraph("Point-to-Point Routing", body_style), Paragraph("Dijkstra's (Min-Heap PQ)", body_style), Paragraph("Optimal shortest path on non-negative weighted graphs; sparse mesh efficiency", body_style), Paragraph("O((V+E)log V)", body_style)],
+        [Paragraph("Delivery Tour Synthesis", body_style), Paragraph("Nearest-Neighbor TSP + 2-Opt", body_style), Paragraph("Polynomial time heuristic for NP-hard TSP with 2-opt edge-swap refinement", body_style), Paragraph("O(K·(V+E)log V)", body_style)]
     ]
     t_algo = Table(algo_rows, colWidths=[105, 125, 210, 80])
     t_algo.setStyle(TableStyle([
@@ -440,42 +578,45 @@ def generate_pdf():
     ]))
     story.append(t_algo)
 
-    # 3. Phase 2
-    story.append(Paragraph("3. Phase 2: Package Prioritization and Vehicle Box Packing (20 Marks)", sec_heading))
+    story.append(Paragraph("3. Phase 2: Package Prioritization and Vehicle Box Packing (20 Marks)", h1_style))
     story.append(Paragraph(
-        "• <b>Compound Priority Sorting (Merge Sort):</b> Parcels are ordered by compound key: primary = Earliest Deadline (ascending), "
-        "secondary = Priority Urgency (descending), tertiary = Lighter Weight. Merge Sort guarantees O(N log N) runtime and sorting stability.<br/>"
-        "• <b>0/1 Knapsack Dynamic Programming:</b> Recurrence: dp[i][w] = max(dp[i-1][w], dp[i-1][w - w_i] + v_i). "
-        "DP guarantees global maximum priority in O(N·W) time. In our test manifest, DP achieved 60 priority points utilizing 100% (45/45 kg) capacity.", body_text
+        "• <b>Merge Sort:</b> Parcels are ordered by compound key: Key = (deadline [asc], -priority [desc], weight [asc]).<br/>"
+        "• <b>0/1 Knapsack DP:</b> Recurrence dp[i][w] = max(dp[i-1][w], dp[i-1][w - w_i] + v_i). Guaranteed global optimality in O(N·W) time.",
+        body_style
     ))
 
-    # 4. Phase 3
-    story.append(Paragraph("4. Phase 3: Route Synthesis & Graph Processing (20 Marks)", sec_heading))
+    # Screenshots 660 & 661
+    if os.path.exists("screenshots/Screenshot (660).png"):
+        story.append(Image("screenshots/Screenshot (660).png", width=5.5 * inch, height=3.09 * inch))
+        story.append(Paragraph("Screenshot 1: Phase 1 network initialization and Phase 2a multi-criteria parcel prioritization table.", caption_style))
+    if os.path.exists("screenshots/Screenshot (661).png"):
+        story.append(Image("screenshots/Screenshot (661).png", width=5.5 * inch, height=3.09 * inch))
+        story.append(Paragraph("Screenshot 2: Phase 2b dynamic programming state table, manifest selection, and Phase 3 route optimization.", caption_style))
+
+    story.append(Paragraph("4. Phase 3: Route Synthesis & Graph Processing (20 Marks)", h1_style))
     story.append(Paragraph(
-        "• <b>Point-to-Point Routing:</b> Dijkstra's algorithm computes exact shortest distances and predecessor trees in O((V + E) log V).<br/>"
-        "• <b>Nearest-Neighbor TSP Heuristic:</b> Starts at Central_Depot, iteratively visiting the closest unvisited delivery stop and returning to depot (43.70 km).<br/>"
-        "• <b>2-Opt Local Search Refinement:</b> Evaluates edge-swaps to eliminate intersecting paths, successfully shortening total tour distance to <b>39.30 km (saving 4.40 km / 10.1%)</b>.", body_text
+        "• <b>Dijkstra's Algorithm:</b> Computes all-pairs shortest paths across required delivery stops in O((V + E) log V).<br/>"
+        "• <b>Nearest-Neighbor TSP:</b> Constructs initial tour starting and ending at Central_Depot (43.70 km).<br/>"
+        "• <b>2-Opt Local Search:</b> Swaps intersecting edge pairs, reducing distance to <b>39.30 km (4.40 km / 10.1% savings)</b>.",
+        body_style
     ))
+    if os.path.exists("output/route_map.png"):
+        story.append(Image("output/route_map.png", width=5.2 * inch, height=3.5 * inch))
+        story.append(Paragraph("Figure 2: Gurugram Road Logistics Mesh & Synthesized 2-Opt Round-Trip Delivery Tour (39.30 km).", caption_style))
 
-    route_map_img = "output/route_map.png"
-    if os.path.exists(route_map_img):
-        story.append(Image(route_map_img, width=5.5 * inch, height=3.5 * inch))
-        story.append(Paragraph("<font size='7.5' color='#555555'><i>Figure 2: Gurugram Road Logistics Mesh & Synthesized 2-Opt Round-Trip Delivery Tour (39.30 km).</i></font>", ParagraphStyle('Cap2', parent=styles['Normal'], alignment=1)))
-
-    # 5. Phase 4
-    story.append(Paragraph("5. Phase 4: Performance Benchmarking & Complexity Analysis (20 Marks)", sec_heading))
-    story.append(Paragraph("Empirical execution runtimes recorded across synthetic datasets from N = 50 to N = 1600:", body_text))
+    story.append(Paragraph("5. Phase 4: Performance Benchmarking & Complexity Analysis (20 Marks)", h1_style))
+    story.append(Paragraph("Empirical execution runtimes recorded across synthetic datasets from N = 50 to N = 1600:", body_style))
 
     bench_data = [
-        [Paragraph("<b>N (Size)</b>", body_text), Paragraph("<b>Merge Sort</b>", body_text), Paragraph("<b>Quick Sort</b>", body_text), Paragraph("<b>Insertion</b>", body_text), Paragraph("<b>Knapsack DP</b>", body_text), Paragraph("<b>Dijkstra SP</b>", body_text), Paragraph("<b>NN-TSP (ms)</b>", body_text)],
-        [Paragraph("50", body_text), Paragraph("0.073", body_text), Paragraph("0.107", body_text), Paragraph("0.112", body_text), Paragraph("0.702", body_text), Paragraph("0.051", body_text), Paragraph("1.888", body_text)],
-        [Paragraph("100", body_text), Paragraph("0.218", body_text), Paragraph("0.303", body_text), Paragraph("0.431", body_text), Paragraph("1.643", body_text), Paragraph("0.151", body_text), Paragraph("5.237", body_text)],
-        [Paragraph("200", body_text), Paragraph("0.969", body_text), Paragraph("1.315", body_text), Paragraph("1.648", body_text), Paragraph("2.964", body_text), Paragraph("0.463", body_text), Paragraph("9.853", body_text)],
-        [Paragraph("400", body_text), Paragraph("1.949", body_text), Paragraph("2.610", body_text), Paragraph("11.380", body_text), Paragraph("7.984", body_text), Paragraph("0.828", body_text), Paragraph("13.895", body_text)],
-        [Paragraph("800", body_text), Paragraph("2.733", body_text), Paragraph("4.017", body_text), Paragraph("29.324", body_text), Paragraph("15.286", body_text), Paragraph("1.592", body_text), Paragraph("35.264", body_text)],
-        [Paragraph("1600", body_text), Paragraph("6.868", body_text), Paragraph("9.166", body_text), Paragraph("141.638", body_text), Paragraph("30.690", body_text), Paragraph("4.204", body_text), Paragraph("87.501", body_text)]
+        [Paragraph("<b>N (Size)</b>", body_style), Paragraph("<b>Merge Sort</b>", body_style), Paragraph("<b>Quick Sort</b>", body_style), Paragraph("<b>Insertion</b>", body_style), Paragraph("<b>Knapsack DP</b>", body_style), Paragraph("<b>Dijkstra SP</b>", body_style), Paragraph("<b>NN-TSP (ms)</b>", body_style)],
+        [Paragraph("50", body_style), Paragraph("0.168", body_style), Paragraph("0.138", body_style), Paragraph("0.107", body_style), Paragraph("0.686", body_style), Paragraph("0.054", body_style), Paragraph("1.657", body_style)],
+        [Paragraph("100", body_style), Paragraph("0.214", body_style), Paragraph("0.286", body_style), Paragraph("0.419", body_style), Paragraph("1.364", body_style), Paragraph("0.111", body_style), Paragraph("3.225", body_style)],
+        [Paragraph("200", body_style), Paragraph("0.490", body_style), Paragraph("0.778", body_style), Paragraph("1.579", body_style), Paragraph("2.605", body_style), Paragraph("0.230", body_style), Paragraph("6.251", body_style)],
+        [Paragraph("400", body_style), Paragraph("1.115", body_style), Paragraph("1.717", body_style), Paragraph("6.774", body_style), Paragraph("5.028", body_style), Paragraph("0.499", body_style), Paragraph("12.769", body_style)],
+        [Paragraph("800", body_style), Paragraph("2.380", body_style), Paragraph("3.930", body_style), Paragraph("25.738", body_style), Paragraph("10.504", body_style), Paragraph("1.021", body_style), Paragraph("28.431", body_style)],
+        [Paragraph("1600", body_style), Paragraph("5.320", body_style), Paragraph("9.438", body_style), Paragraph("131.642", body_style), Paragraph("23.784", body_style), Paragraph("2.606", body_style), Paragraph("62.998", body_style)]
     ]
-    t_bench = Table(bench_data, colWidths=[60, 75, 75, 75, 75, 75, 85])
+    t_bench = Table(bench_data, colWidths=[55, 75, 75, 75, 75, 75, 85])
     t_bench.setStyle(TableStyle([
         ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#102C57')),
         ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
@@ -487,28 +628,41 @@ def generate_pdf():
         ('RIGHTPADDING', (0, 0), (-1, -1), 4),
     ]))
     story.append(t_bench)
-    story.append(Spacer(1, 6))
 
-    chart_img_path = "output/runtime_chart.png"
-    if os.path.exists(chart_img_path):
-        story.append(Image(chart_img_path, width=6.5 * inch, height=2.4 * inch))
-        story.append(Paragraph("<font size='7.5' color='#555555'><i>Figure 1: Empirical Runtime Scaling Analysis (Merge Sort vs Quick vs Insertion; System Pipeline Scaling).</i></font>", ParagraphStyle('Cap', parent=styles['Normal'], alignment=1)))
+    if os.path.exists("output/runtime_chart.png"):
+        story.append(Image("output/runtime_chart.png", width=6.0 * inch, height=2.4 * inch))
+        story.append(Paragraph("Figure 1: Empirical Runtime Scaling Analysis (Merge Sort vs Quick vs Insertion; System Pipeline Scaling).", caption_style))
 
-    # 6. Phase 5
-    story.append(Paragraph("6. Phase 5: Verification, Output Traces & Demonstration Results (20 Marks)", sec_heading))
+    if os.path.exists("screenshots/Screenshot (663).png"):
+        story.append(Image("screenshots/Screenshot (663).png", width=5.5 * inch, height=3.09 * inch))
+        story.append(Paragraph("Screenshot 3: Terminal execution of empirical benchmarking engine across N = 50 to 1600.", caption_style))
+
+    story.append(Paragraph("6. Phase 5: Verification, Output Traces & Demonstration Results (20 Marks)", h1_style))
     story.append(Paragraph(
         "• <b>Automated Test Suite (tests.py):</b> 5 unit tests verifying sorting concordance, Knapsack optimality over greedy, "
         "Dijkstra shortest path reconstruction, TSP tour closure, and 2-Opt non-increasing distance invariant.<br/>"
         "• <b>Sample Dispatch Output:</b> Loaded 8 parcels (45.0 / 45.0 kg = 100% payload capacity) fulfilling 60 priority points.<br/>"
         "• <b>Final Delivery Route:</b> Central_Depot -> Badshahpur -> Golf_Course_Rd -> Udyog_Vihar -> Cyber_City -> Sector_56 -> Central_Depot.<br/>"
-        "• <b>Optimized Route Mileage:</b> 39.30 km (saved 4.40 km via 2-Opt). Deferred 4 parcels to Trip 2.", body_text
+        "• <b>Optimized Route Mileage:</b> 39.30 km (saved 4.40 km via 2-Opt). Deferred 4 parcels to Trip 2.",
+        body_style
     ))
 
-    # 7. Conclusion
-    story.append(Paragraph("7. Conclusion & Viva Defense Summary", sec_heading))
+    if os.path.exists("screenshots/Screenshot (662).png"):
+        story.append(Image("screenshots/Screenshot (662).png", width=5.5 * inch, height=3.09 * inch))
+        story.append(Paragraph("Screenshot 4: Execution of automated test suite (tests.py) with 100% invariant passes.", caption_style))
+
+    if os.path.exists("screenshots/Screenshot (664).png"):
+        story.append(Image("screenshots/Screenshot (664).png", width=5.5 * inch, height=3.09 * inch))
+        story.append(Paragraph("Screenshot 5: Automated report compilation and artifact synchronization.", caption_style))
+
+    story.append(Paragraph("7. Conclusion & References", h1_style))
     story.append(Paragraph(
-        "The prototype demonstrates end-to-end algorithmic integration for last-mile logistics dispatch. "
-        "The project rigorously fulfills all 5 Phases of the ETCCDA302 Capstone Rubric under the mentorship of <b>Ms. Ruchika Bhakhar</b>.", body_text
+        "The project rigorously fulfills all 5 Phases of the ETCCDA302 Capstone Rubric under the mentorship of <b>Ms. Ruchika Bhakhar</b>.<br/><br/>"
+        "<b>References:</b><br/>"
+        "[1] Cormen, T. H. et al. (2022). Introduction to Algorithms (4th ed.). MIT Press.<br/>"
+        "[2] Dijkstra, E. W. (1959). A note on two problems in connexion with graphs. Numer. Math., 1(1), 269-271.<br/>"
+        "[3] Croes, G. A. (1958). A method for solving traveling-salesman problems. Oper. Res., 6(6), 791-812.",
+        body_style
     ))
 
     doc.build(story)
